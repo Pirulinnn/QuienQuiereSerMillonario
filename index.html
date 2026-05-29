@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quién Quiere Ser Millonario?</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="video/video_fondo.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+    <header>
+        <!-- Logo de quien quiere ser millonario -->
+        <div class="logo-container">
+            <img src="image/logo_millonario.webp" alt="Logo Millonario">
+        </div>
+    </header>
+
+    <main class="game-container">
+        <section class="main-game">
+            <div class="question-section">
+                <div id="question-text">Preparando el juego...</div>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Las opciones se generarán dinámicamente -->
+                <button class="option-btn"><span class="prefix">A:</span> <span class="text">Opción 1</span></button>
+                <button class="option-btn"><span class="prefix">B:</span> <span class="text">Opción 2</span></button>
+                <button class="option-btn"><span class="prefix">C:</span> <span class="text">Opción 3</span></button>
+                <button class="option-btn"><span class="prefix">D:</span> <span class="text">Opción 4</span></button>
+            </div>
+
+            <div class="game-controls">
+                <button class="action-btn walk-away-btn" id="walk-away">Rendirse</button>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="lifelines">
+                <button class="lifeline-btn" id="lifeline-5050" title="50/50">
+                    <span>50:50</span>
+                </button>
+                <button class="lifeline-btn" id="lifeline-friend" title="Llamar a un amigo">
+                    <span>📞</span>
+                </button>
+                <button class="lifeline-btn" id="lifeline-audience" title="Preguntar al público">
+                    <span>👥</span>
+                </button>
+            </div>
+
+            <ul class="prize-list" id="prize-list">
+                <!-- Se generará dinámicamente de mayor a menor -->
+            </ul>
+        </aside>
+    </main>
+
+    <!--Bienvenida -->
+    <div id="welcome-modal" class="modal-overlay show">
+        <div class="modal-content welcome-content">
+            <div class="logo-container" style="margin-bottom: 2rem;">
+                <img src="image/logo_millonario.webp" alt="Logo Millonario">
+            </div>
+            <h1 style="color: var(--primary-gold); margin-bottom: 1rem;">BIENVENIDO</h1>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">¿Estás listo para convertirte en millonario?</p>
+            <div class="input-group">
+                <input type="text" id="player-name-input" placeholder="Introduce tu nombre" autocomplete="off">
+            </div>
+            <button id="start-game-btn" class="classic-btn">COMENZAR JUEGO</button>
+        </div>
+    </div>
+
+    <!-- Modal para resultados -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title">¡Fin del Juego!</h2>
+            <p id="modal-message">Has ganado $0</p>
+            <button class="action-btn" onclick="location.reload()"
+                style="background: var(--primary-gold); color: black; margin-top: 20px;">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <!-- Modal para comodines -->
+    <div class="modal-overlay" id="lifeline-modal">
+        <div class="modal-content" style="border-color: var(--accent-blue);">
+            <h2 id="lifeline-title">Comodín</h2>
+            <div id="lifeline-content" style="margin: 20px 0; font-size: 1.2rem; line-height: 1.6;"></div>
+            <button class="action-btn" onclick="document.getElementById('lifeline-modal').classList.remove('show')"
+                style="background: var(--accent-blue); color: white;">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
